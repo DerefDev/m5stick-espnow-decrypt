@@ -14,6 +14,25 @@ M5Unified / M5GFX · M5StickCPlus2**.
 > (17 pagine) con la descrizione dettagliata del codice, e il
 > **[Game Design Document](docs/GAME_DESIGN_DOCUMENT.md)** completo dell'evento.
 
+### Schermate del bracciale
+
+| Messaggio in decrittazione | Bomba: zona di pericolo | Bomba: inserimento codice |
+|---|---|---|
+| ![Segnale medio](docs/screenshot/m1_3_segnale_medio.png) | ![Vita critica](docs/screenshot/m2_4_vita_critica.png) | ![Inserimento codice](docs/screenshot/m2_5_inserimento_codice.png) |
+
+<details>
+<summary>Tutte le schermate (missione 1 e missione 2)</summary>
+
+![Panoramica schermate](docs/screenshot/panoramica.png)
+
+Da sinistra a destra, dall'alto in basso: missione 1 da *nessun segnale* a *missione
+completata*; missione 2 da *briefing* a *bomba disinnescata* e *game over*.
+I singoli file sono in [`docs/screenshot/`](docs/screenshot/).
+</details>
+
+> Le schermate sono generate eseguendo il firmware reale del bracciale su PC, con un
+> display (240×135, font GLCD di M5GFX) e beacon ESP-NOW simulati.
+
 ---
 
 ## Indice
@@ -170,6 +189,7 @@ m5stick-espnow-decrypt/
 │   ├── platformio.ini
 │   └── src/main.cpp
 └── docs/
+    ├── screenshot/             Schermate del bracciale (missioni 1 e 2)
     ├── GAME_DESIGN_DOCUMENT.md Game design completo dell'evento (v1.3)
     ├── Manuale_Tecnico_SarnanoComixQuest.pdf
     └── Manuale_Tecnico_SarnanoComixQuest.docx

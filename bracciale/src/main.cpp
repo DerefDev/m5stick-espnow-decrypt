@@ -69,8 +69,9 @@ static const bool VIBRATION_ENABLED = true;
 #define RSSI_ZONE2      -65
 #define RSSI_ZONE3      -55
 
-static const uint32_t COL_BG   = 0x0000;
-static const uint32_t COL_CYAN = 0x07FF;
+// NB: colori RGB565 come uint16_t. Con M5GFX un uint32_t viene interpretato come RGB888.
+static const uint16_t COL_BG   = 0x0000;
+static const uint16_t COL_CYAN = 0x07FF;
 
 // ═══════════════════════════════════════════════════════════
 //  PARAMETRI ZONA (usati da Missione 1)
@@ -79,8 +80,8 @@ struct ZoneParams {
     float    decryptProb;
     uint32_t glitchMs;
     const char* label;
-    uint32_t colNoise;
-    uint32_t colReal;
+    uint16_t colNoise;
+    uint16_t colReal;
 };
 static const ZoneParams ZONES[5] = {
     { 0.00f, 500, "NO SIGNAL",      0xF800, 0xF800 },
@@ -284,7 +285,7 @@ void drawTimer() {
     uint32_t mins = secs / 60;
     secs %= 60;
 
-    uint32_t colTimer = COL_CYAN;
+    uint16_t colTimer = COL_CYAN;
     if (remaining == 0 || mins < 1)
         colTimer = (millis() / 500) % 2 == 0 ? 0xF800 : 0x3000;
     else if (mins < 5)
@@ -299,7 +300,7 @@ void drawTimer() {
     d.print(tbuf);
 
     int      bat    = M5.Power.getBatteryLevel();
-    uint32_t colBat = (bat > 20) ? 0x07E0 : (bat > 10) ? 0xFFE0 : 0xF800;
+    uint16_t colBat = (bat > 20) ? 0x07E0 : (bat > 10) ? 0xFFE0 : 0xF800;
     char bbuf[6];
     snprintf(bbuf, sizeof(bbuf), "%d%%", bat);
     d.setTextSize(1);
@@ -317,7 +318,7 @@ void drawSignalBar(int zone) {
     const int innerX = barX + 1;
     const int innerY = barY + 1;
     const int innerH = barH - 2;
-    static const uint32_t segColors[4] = { 0xF800, 0xFD20, 0xFFE0, 0x07FF };
+    static const uint16_t segColors[4] = { 0xF800, 0xFD20, 0xFFE0, 0x07FF };
     d.fillRect(innerX, innerY, innerW, innerH, 0x2104);
     for (int i = 0; i < 4; i++) {
         if (zone <= i) break;
@@ -443,22 +444,29 @@ void drawNoSignalScreen() {
     auto& d = M5.Display;
     d.fillScreen(COL_BG);
     drawTimer();
+    // Barra segnale in alto (stesso layout di drawMainScreen), testo sotto
+    d.setTextSize(1);
+    d.setTextColor(0x7BEF, COL_BG);
+    d.setCursor(2, 20);
+    d.print("SIG:");
+    drawSignalBar(0);
+    d.drawFastHLine(0, 43, d.width(), 0x2945);
+
     d.setTextColor(0xF800, COL_BG);
     d.setTextSize(2);
-    d.setCursor(4, 22);
+    d.setCursor(4, 50);
     d.print("NO SIGNAL");
     d.setTextSize(1);
     d.setTextColor(0x7BEF, COL_BG);
-    d.setCursor(4, 48);
+    d.setCursor(4, 74);
     d.print("Cerca la trasmissione");
-    d.setCursor(4, 60);
+    d.setCursor(4, 86);
     d.print("nel settore indicato");
     static uint8_t dots = 0;
     dots = (dots + 1) % 4;
-    d.setCursor(4, 78);
+    d.setCursor(4, 102);
     d.setTextColor(0xF800, COL_BG);
     for (uint8_t i = 0; i < dots; i++) d.print(".");
-    drawSignalBar(0);
 }
 
 void drawCompletedScreen() {
@@ -546,7 +554,7 @@ void drawGlitchOverlay(float vita) {
         int gy = 20 + rand() % (d.height() - 20);
         int gw = 2 + rand() % 20;
         int gh = 1 + rand() % 3;
-        uint32_t gc = (rand() % 3 == 0) ? 0xF800
+        uint16_t gc = (rand() % 3 == 0) ? 0xF800
                     : (rand() % 2 == 0) ? 0xFD20
                     : 0x0000;
         d.fillRect(gx, gy, gw, gh, gc);
@@ -607,7 +615,7 @@ void drawBombSearchingScreen(int zone, float vita) {
     drawTimer();
 
     // Vita bar compatta: "VITA: [══════   ] XX%"  (y 19..28)
-    uint32_t colV = (vita > 50) ? 0x07E0 : (vita > 25) ? 0xFFE0 : 0xF800;
+    uint16_t colV = (vita > 50) ? 0x07E0 : (vita > 25) ? 0xFFE0 : 0xF800;
     d.setTextSize(1);
     d.setTextColor(colV, COL_BG);
     d.setCursor(2, 21);
@@ -632,7 +640,7 @@ void drawBombSearchingScreen(int zone, float vita) {
         "FUORI PORTATA", "ZONA PERICOLO!", "SEGNALE MEDIO",
         "SEGNALE FORTE",  "VICINISSIMO!"
     };
-    static const uint32_t zoneCols[5] = {
+    static const uint16_t zoneCols[5] = {
         0x7BEF, 0xF800, 0xFD20, 0xFFE0, 0x07FF
     };
     d.setTextSize(1);
@@ -774,7 +782,7 @@ void drawBombClosingScreen() {
 
     // Conto alla rovescia grande centrato (y 62..85)
     d.setTextSize(3);
-    uint32_t colS = (remaining > 5) ? 0x07E0
+    uint16_t colS = (remaining > 5) ? 0x07E0
                   : (remaining > 2) ? 0xFFE0
                   :                   0xF800;
     d.setTextColor(colS, COL_BG);
