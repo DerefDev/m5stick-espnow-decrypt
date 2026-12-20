@@ -159,7 +159,7 @@ il bracciale non perda un singolo pacchetto.
 ## 4. Struttura del repository
 
 ```
-sarnano-comix-quest/
+m5stick-espnow-decrypt/
 ├── bracciale/                  Firmware bracciale giocatore (ESP32-S3)
 │   ├── platformio.ini
 │   └── src/main.cpp            Missioni 1 e 2, timer, punteggio, vibrazione
@@ -263,7 +263,8 @@ Solo il codice della missione selezionata viene compilato (blocchi `#if MISSION_
 | Bracciale — Missioni 1 e 2 | ✅ Funzionante |
 | Timer di sessione, punteggio, vibrazione | ✅ Implementato |
 | Missione 4 — Portale (pagina web in kiosk mode) | ⬜ Da sviluppare |
-| Missioni 5–9 (social, fisiche, arcade) | ⬜ Da sviluppare |
+| Missione 8 — Arcade di Sgrunf ([SgrunfRunner](https://github.com/DerefDev/SgrunfRunner)) | ✅ Repository separato |
+| Missioni 5, 6, 7, 9 (social e fisiche) | ⬜ Gestite dallo staff |
 | Ordine missioni randomizzato da MAC address | ⬜ Da sviluppare |
 | Classifica live | ⬜ Da sviluppare |
 | Test sul campo e calibrazione RSSI | ⬜ Da fare |
