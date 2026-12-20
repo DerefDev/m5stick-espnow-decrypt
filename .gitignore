@@ -1,0 +1,19 @@
+# PlatformIO: build, librerie scaricate, cache
+.pio/
+.pioenvs/
+.piolibdeps/
+
+# VS Code: file generati automaticamente con percorsi locali
+.vscode/
+
+# Binari di compilazione
+*.bin
+*.elf
+*.map
+
+# Sistema operativo / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+~$*
