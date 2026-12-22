@@ -80,7 +80,8 @@ Tutta la logica di gioco vive sul bracciale.
 
 L'RSSI grezzo è molto rumoroso, quindi il bracciale applica un filtro **IIR passa-basso**
 (α = 0.2) e, se non riceve pacchetti per 1,5 s, fa decadere lentamente il valore verso
-"nessun segnale". Il valore filtrato viene mappato in 5 zone:
+"nessun segnale".
+Il valore filtrato viene mappato in 5 zone:
 
 | Zona | RSSI (dBm) | Distanza indicativa | Missione 1 (Messaggio) | Missione 2 (Bomba) |
 |---|---|---|---|---|
